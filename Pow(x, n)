@@ -1,0 +1,55 @@
+//Iterative
+class Solution {
+public:
+    double myPow(double x, int n) {
+        long long N = n;
+        double ans = 1.0;
+        bool isNegative = (N<0);
+        if(N<0){
+            N = -1*N;
+        }
+        while(N>0){
+            if(N%2!=0){
+                ans = ans * x;
+            }
+            x = x * x;
+            N = N/2;
+        }
+        if(isNegative){
+            return 1.0/ans;
+        }
+        else{
+            return ans;
+        }
+    }
+};
+
+
+
+
+//Recursive
+class Solution {
+private:
+    double binaryExpo(double x, long long N){
+        if(N==0){
+            return 1.0;
+        }
+        double half = binaryExpo(x, N/2);
+        if(N%2!=0){
+            return half*half*x;
+        }
+        else{
+            return half*half;
+        }
+    }
+public:
+    double myPow(double x, int n) {
+        long long int N = n;
+        if(N>0){
+            return binaryExpo(x, N);
+        }
+        else{
+            return 1.0/binaryExpo(x, -1*N);
+        }
+    }
+};
