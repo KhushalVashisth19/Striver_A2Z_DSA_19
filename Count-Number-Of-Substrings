@@ -1,0 +1,32 @@
+//You are given a string s consisting of lowercase English letters from 'a' to 'j'.
+//A substring is considered valid if at most one character occurs an odd number of times in that substring.
+//Return the total number of valid substrings in s.
+//A substring is a contiguous, non-empty sequence of characters within a string.
+
+class Solution {
+public:
+    long long countSubstrings(string s) {
+        long long seen[1024] = {0};
+        seen[0] = 1; 
+        int mask = 0;
+        long long counter = 0;
+
+        for (char ch : s) {
+            
+            mask ^= (1 << (ch - 'a'));
+
+            
+            counter += seen[mask];
+
+            
+            for (int k = 0; k < 10; k++) {
+                counter += seen[mask ^ (1 << k)];
+            }
+
+            
+            seen[mask]++;
+        }
+
+        return counter;
+    }
+};
