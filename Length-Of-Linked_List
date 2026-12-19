@@ -1,0 +1,9 @@
+void lengthOfLL(Node* head){
+    Node* temp = head;
+    int cnt = 0;
+    while(temp!=nullptr){
+        cnt++;
+        temp = temp->next;
+    }
+    cout<<cnt<<"\n";
+}
