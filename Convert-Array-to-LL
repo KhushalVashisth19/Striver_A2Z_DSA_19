@@ -1,0 +1,39 @@
+#include<bits/stdc++.h>
+using namespace std;
+//Class of Node
+class Node{
+  public:
+  int data;
+  Node* next;
+  
+  Node(int data1, Node* next1){
+      data = data1;
+      next = next1;
+  }
+  
+  Node(int data1){
+      data = data1;
+      next = nullptr;
+  }
+};
+
+//Functions of Linked-List
+Node* CreateLLUsingArrayElements(vector<int>& arr){
+    //Create the first element of the array/list/vector as first node(head node) of the Linked-List
+    Node* head = new Node(arr[0]);
+    Node* curr = head;
+    int n = arr.size();
+    for(int i = 1; i<n; i++){
+        Node* temp = new Node(arr[i]);
+        curr->next = temp;
+        curr = temp;
+    }
+    //Return the Linked-list OR return the pointer(head) to the first node of the newly formed 
+    //linked list
+    return head;
+}
+int main(){
+	vector<int> arr = {19, 12, 1, 24};
+	Node*head = CreateLLUsingArrayElements(arr);
+	cout<<head->data<<"\n";
+}
